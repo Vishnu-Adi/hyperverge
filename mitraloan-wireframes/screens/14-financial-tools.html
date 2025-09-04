@@ -1,0 +1,140 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<style type="text/tailwindcss">
+      :root {
+        --trust-blue: #2563EB; /* blue-600 */
+        --prosperity-green: #16A34A; /* green-600 */
+        --alert-orange: #FB8C00;
+        --clean-white: #FFFFFF;
+        --deep-gray: #111827; /* text gray-900 */
+        --light-gray: #F3F4F6; /* gray-100 surfaces */
+        --border-gray: #E5E7EB; /* gray-200 */
+      }
+    </style>
+<title>MitraLoan AI Financial Tools</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-100" style='font-family: Manrope, "Noto Sans", sans-serif;'>
+<div class="relative flex size-full min-h-screen flex-col text-[var(--deep-gray)]">
+<header class="sticky top-0 z-10 flex items-center justify-between bg-[var(--clean-white)] p-4 shadow-md border-b border-[var(--border-gray)]">
+<button class="flex h-12 w-12 items-center justify-center rounded-full active:bg-[var(--light-gray)]">
+<span class="material-icons text-3xl">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+  <button class="inline-flex items-center h-10 rounded-full border border-gray-300 bg-white px-4 text-sm font-bold text-[var(--trust-blue)] gap-2">
+    <span>EN</span>
+    <span class="text-gray-300">|</span>
+    <span>HI</span>
+  </button>
+  <!-- removed header volume/mic to use a single global floating mic -->
+</div>
+</header>
+<main class="flex-1 overflow-y-auto p-4">
+<div class="mb-6 flex items-center justify-between">
+<h1 class="text-[28px] font-bold leading-tight tracking-[-0.015em] text-[var(--deep-gray)]">Financial Tools</h1>
+<div class="flex space-x-2">
+<div class="h-3 w-3 rounded-full bg-[var(--trust-blue)]"></div>
+<div class="h-3 w-3 rounded-full bg-gray-600"></div>
+<div class="h-3 w-3 rounded-full bg-gray-600"></div>
+</div>
+</div>
+<div class="space-y-6">
+<section class="rounded-xl bg-white p-5 border border-[var(--border-gray)] shadow-sm">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold">Daily Income Tracker</h2>
+<button class="flex h-10 w-10 items-center justify-center rounded-full active:bg-gray-700">
+<span class="material-icons text-2xl">more_horiz</span>
+</button>
+</div>
+<p class="mb-4 text-gray-600">Track your daily earnings and spendings</p>
+<div class="mt-4 flex justify-around gap-4">
+<button class="flex h-16 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--prosperity-green)] text-lg font-bold text-white shadow-lg">
+<span class="material-icons text-3xl">add</span>
+<span>Income</span>
+</button>
+<button class="flex h-16 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--alert-orange)] text-lg font-bold text-white shadow-lg">
+<span class="material-icons text-3xl">remove</span>
+<span>Expense</span>
+</button>
+</div>
+</section>
+<section class="rounded-xl bg-white p-5 border border-[var(--border-gray)] shadow-sm">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold">Expense Categorizer</h2>
+<button class="flex h-10 w-10 items-center justify-center rounded-full active:bg-gray-700">
+<span class="material-icons text-2xl">more_horiz</span>
+</button>
+</div>
+<p class="mb-4 text-gray-600">Organize your spending with categories</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center gap-2 rounded-lg bg-gray-100 p-4">
+<div class="flex h-16 w-16 items-center justify-center rounded-full bg-blue-200">
+<span class="material-icons text-4xl text-blue-800">restaurant</span>
+</div>
+<p class="text-base font-medium">Food</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-gray-100 p-4">
+<div class="flex h-16 w-16 items-center justify-center rounded-full bg-green-200">
+<span class="material-icons text-4xl text-green-800">commute</span>
+</div>
+<p class="text-base font-medium">Transport</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-gray-100 p-4">
+<div class="flex h-16 w-16 items-center justify-center rounded-full bg-yellow-200">
+<span class="material-icons text-4xl text-yellow-800">receipt_long</span>
+</div>
+<p class="text-base font-medium">Utilities</p>
+</div>
+<div class="flex flex-col items-center gap-2 rounded-lg bg-gray-100 p-4">
+<div class="flex h-16 w-16 items-center justify-center rounded-full bg-purple-200">
+<span class="material-icons text-4xl text-purple-800">shopping_bag</span>
+</div>
+<p class="text-base font-medium">Other</p>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<a class="flex items-center justify-between rounded-xl bg-white p-5 active:bg-gray-100 border border-[var(--border-gray)]" href="#">
+<div>
+<h3 class="text-lg font-bold">Profit Calculator</h3>
+<p class="text-gray-600">See your business profit</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold text-[var(--prosperity-green)]">₹ 5,420</span>
+<span class="material-icons text-3xl text-gray-500">chevron_right</span>
+</div>
+</a>
+<a class="flex items-center justify-between rounded-xl bg-white p-5 active:bg-gray-100 border border-[var(--border-gray)]" href="#">
+<div>
+<h3 class="text-lg font-bold">GST Helper</h3>
+<p class="text-gray-600">Easy GST registration guide</p>
+</div>
+<span class="material-icons text-3xl text-gray-500">chevron_right</span>
+</a>
+<a class="flex items-center justify-between rounded-xl bg-white p-5 active:bg-gray-100 border border-[var(--border-gray)]" href="#">
+<div>
+<h3 class="text-lg font-bold">Digital Payment Setup</h3>
+<p class="text-gray-600">Accept online payments</p>
+</div>
+<span class="material-icons text-3xl text-gray-500">chevron_right</span>
+</a>
+</section>
+</div>
+</main>
+<footer class="sticky bottom-0 flex justify-end p-4 bg-[var(--clean-white)] border-t border-[var(--border-gray)]"></footer>
+</div>
+
+<!-- Standard floating mic button -->
+<button class="fixed bottom-20 right-6 z-20 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--trust-blue)] text-white shadow-lg" aria-label="Voice input">
+  <svg fill="currentColor" height="32" viewBox="0 0 256 256" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V232a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"></path></svg>
+</button>
+</body></html>

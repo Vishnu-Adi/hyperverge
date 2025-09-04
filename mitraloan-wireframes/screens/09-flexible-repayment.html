@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Manrope%3Awght%40400%3B500%3B700%3B800&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<title>MitraLoan AI - Repayment Options</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --trust-blue: #2563eb;--prosperity-green: #16a34a;
+        --alert-orange: #f97316;
+        --clean-white: #ffffff;
+        --deep-gray: #1f2937;
+        --light-gray: #f3f4f6;
+      }
+      body {
+        font-family: 'Manrope', 'Noto Sans', sans-serif;
+      }
+      .radio-custom:checked {
+        background-color: var(--trust-blue);
+        border-color: var(--trust-blue);
+      }
+       .radio-custom:checked + div > p:first-child {
+        color: var(--deep-gray);
+        font-weight: 700;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[var(--light-gray)]">
+<div class="relative flex size-full min-h-screen flex-col bg-[var(--clean-white)] justify-between group/design-root overflow-x-hidden @container/design-root">
+<div class="flex-grow">
+<header class="sticky top-0 z-10 flex items-center justify-between bg-[var(--clean-white)] p-4 shadow-sm">
+<button class="flex h-12 w-12 items-center justify-center text-[var(--deep-gray)]">
+<svg fill="currentColor" height="28px" viewBox="0 0 256 256" width="28px" xmlns="http://www.w3.org/2000/svg">
+<path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+</svg>
+</button>
+<h1 class="text-[var(--deep-gray)] text-xl font-bold">Repayment Options</h1>
+<div class="flex items-center gap-3">
+  <button class="inline-flex items-center h-10 rounded-full border border-gray-200 bg-white px-4 text-sm font-bold text-gray-800 gap-2">
+    <span>EN</span>
+    <span class="text-gray-300">|</span>
+    <span>HI</span>
+  </button>
+</div>
+</header>
+<main class="p-4 pb-24">
+<div class="mb-6 flex items-center justify-between">
+<h2 class="text-[var(--deep-gray)] text-2xl font-bold leading-tight">Choose Your Schedule</h2>
+<div class="flex gap-2">
+<span class="h-3 w-3 rounded-full bg-[var(--trust-blue)]"></span>
+<span class="h-3 w-3 rounded-full bg-gray-300"></span>
+<span class="h-3 w-3 rounded-full bg-gray-300"></span>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-3">
+<label class="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-transparent bg-[var(--light-gray)] p-4 transition-all has-[:checked]:border-[var(--trust-blue)] has-[:checked]:bg-[var(--clean-white)] has-[:checked]:shadow-md">
+<input checked="" class="radio-custom h-6 w-6 appearance-none rounded-full border-2 border-gray-300 bg-transparent checked:bg-[var(--trust-blue)] focus:outline-none focus:ring-0 focus:ring-offset-0" name="repayment-option" type="radio"/>
+<div class="flex-grow">
+<p class="text-lg font-medium text-gray-800">Daily</p>
+<p class="text-sm text-gray-500">For tea sellers, auto drivers</p>
+</div>
+<div class="text-[var(--trust-blue)]">
+<svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+</div>
+</label>
+<label class="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-transparent bg-[var(--light-gray)] p-4 transition-all has-[:checked]:border-[var(--trust-blue)] has-[:checked]:bg-[var(--clean-white)] has-[:checked]:shadow-md">
+<input class="radio-custom h-6 w-6 appearance-none rounded-full border-2 border-gray-300 bg-transparent checked:bg-[var(--trust-blue)] focus:outline-none focus:ring-0 focus:ring-offset-0" name="repayment-option" type="radio"/>
+<div class="flex-grow">
+<p class="text-lg font-medium text-gray-800">Weekly</p>
+<p class="text-sm text-gray-500">For vendors, workers</p>
+</div>
+<div class="text-[var(--trust-blue)]">
+<svg class="lucide lucide-circle" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle></svg>
+</div>
+</label>
+<label class="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-transparent bg-[var(--light-gray)] p-4 transition-all has-[:checked]:border-[var(--trust-blue)] has-[:checked]:bg-[var(--clean-white)] has-[:checked]:shadow-md">
+<input class="radio-custom h-6 w-6 appearance-none rounded-full border-2 border-gray-300 bg-transparent checked:bg-[var(--trust-blue)] focus:outline-none focus:ring-0 focus:ring-offset-0" name="repayment-option" type="radio"/>
+<div class="flex-grow">
+<p class="text-lg font-medium text-gray-800">Monthly</p>
+<p class="text-sm text-gray-500">For salary earners</p>
+</div>
+<div class="text-[var(--trust-blue)]">
+<svg class="lucide lucide-circle" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle></svg>
+</div>
+</label>
+<label class="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-transparent bg-[var(--light-gray)] p-4 transition-all has-[:checked]:border-[var(--trust-blue)] has-[:checked]:bg-[var(--clean-white)] has-[:checked]:shadow-md">
+<input class="radio-custom h-6 w-6 appearance-none rounded-full border-2 border-gray-300 bg-transparent checked:bg-[var(--trust-blue)] focus:outline-none focus:ring-0 focus:ring-offset-0" name="repayment-option" type="radio"/>
+<div class="flex-grow">
+<p class="text-lg font-medium text-gray-800">Festival-based</p>
+<p class="text-sm text-gray-500">For artisans</p>
+</div>
+<div class="text-[var(--trust-blue)]">
+<svg class="lucide lucide-circle" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle></svg>
+</div>
+</label>
+<label class="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-transparent bg-[var(--light-gray)] p-4 transition-all has-[:checked]:border-[var(--trust-blue)] has-[:checked]:bg-[var(--clean-white)] has-[:checked]:shadow-md">
+<input class="radio-custom h-6 w-6 appearance-none rounded-full border-2 border-gray-300 bg-transparent checked:bg-[var(--trust-blue)] focus:outline-none focus:ring-0 focus:ring-offset-0" name="repayment-option" type="radio"/>
+<div class="flex-grow">
+<p class="text-lg font-medium text-gray-800">Season-based</p>
+<p class="text-sm text-gray-500">For tourist guides</p>
+</div>
+<div class="text-[var(--trust-blue)]">
+<svg class="lucide lucide-circle" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle></svg>
+</div>
+</label>
+<label class="flex cursor-pointer items-center gap-4 rounded-xl border-2 border-transparent bg-[var(--light-gray)] p-4 transition-all has-[:checked]:border-[var(--trust-blue)] has-[:checked]:bg-[var(--clean-white)] has-[:checked]:shadow-md">
+<input class="radio-custom h-6 w-6 appearance-none rounded-full border-2 border-gray-300 bg-transparent checked:bg-[var(--trust-blue)] focus:outline-none focus:ring-0 focus:ring-offset-0" name="repayment-option" type="radio"/>
+<div class="flex-grow">
+<p class="text-lg font-medium text-gray-800">Project-based</p>
+<p class="text-sm text-gray-500">For contractors</p>
+</div>
+<div class="text-[var(--trust-blue)]">
+<svg class="lucide lucide-circle" fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle></svg>
+</div>
+</label>
+</div>
+<div class="mt-8">
+<h2 class="text-[var(--deep-gray)] text-2xl font-bold leading-tight mb-4">Repayment Calendar</h2>
+<div class="rounded-xl bg-[var(--clean-white)] p-4 shadow-md">
+<div class="flex items-center justify-between pb-4">
+<button class="flex h-12 w-12 items-center justify-center rounded-full text-[var(--deep-gray)] hover:bg-[var(--light-gray)]">
+<svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"></path>
+</svg>
+</button>
+<p class="text-lg font-bold text-[var(--deep-gray)]">July 2024</p>
+<button class="flex h-12 w-12 items-center justify-center rounded-full text-[var(--deep-gray)] hover:bg-[var(--light-gray)]">
+<svg fill="currentColor" height="24px" viewBox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path>
+</svg>
+</button>
+</div>
+<div class="grid grid-cols-7 text-center">
+<p class="h-12 w-full items-center justify-center p-2 font-bold text-gray-500">Su</p>
+<p class="h-12 w-full items-center justify-center p-2 font-bold text-gray-500">Mo</p>
+<p class="h-12 w-full items-center justify-center p-2 font-bold text-gray-500">Tu</p>
+<p class="h-12 w-full items-center justify-center p-2 font-bold text-gray-500">We</p>
+<p class="h-12 w-full items-center justify-center p-2 font-bold text-gray-500">Th</p>
+<p class="h-12 w-full items-center justify-center p-2 font-bold text-gray-500">Fr</p>
+<p class="h-12 w-full items-center justify-center p-2 font-bold text-gray-500">Sa</p>
+<div class="col-start-4 flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">1</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">2</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">3</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">4</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1 relative"><button class="flex h-10 w-10 items-center justify-center rounded-full font-bold text-[var(--clean-white)] bg-[var(--prosperity-green)]">5</button><span class="text-[9px] font-bold text-[var(--prosperity-green)]">₹500</span></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">6</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">7</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">8</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">9</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">10</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">11</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1 relative"><button class="flex h-10 w-10 items-center justify-center rounded-full font-bold text-[var(--clean-white)] bg-[var(--prosperity-green)]">12</button><span class="text-[9px] font-bold text-[var(--prosperity-green)]">₹500</span></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">13</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">14</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">15</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">16</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">17</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">18</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1 relative"><button class="flex h-10 w-10 items-center justify-center rounded-full font-bold text-[var(--clean-white)] bg-[var(--prosperity-green)]">19</button><span class="text-[9px] font-bold text-[var(--prosperity-green)]">₹500</span></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">20</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">21</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">22</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">23</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">24</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">25</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1 relative"><button class="flex h-10 w-10 items-center justify-center rounded-full font-bold text-[var(--clean-white)] bg-[var(--prosperity-green)]">26</button><span class="text-[9px] font-bold text-[var(--prosperity-green)]">₹500</span></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">27</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">28</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">29</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full">30</button></div>
+<div class="flex h-12 w-full flex-col items-center justify-center p-1"><button class="flex h-10 w-10 items-center justify-center rounded-full text-gray-400">31</button></div>
+</div>
+</div>
+<div class="mt-4 text-center">
+<p class="text-base text-gray-600">Total Repayment Amount: <span class="font-bold text-[var(--deep-gray)]">₹15,000</span></p>
+</div>
+</div>
+</main>
+</div>
+<footer class="fixed bottom-0 left-0 right-0 z-20 border-t border-gray-200 bg-[var(--clean-white)]/80 backdrop-blur-sm">
+<div class="flex items-center justify-center p-4">
+<button class="flex h-14 w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[var(--trust-blue)] text-white text-xl font-bold tracking-wide shadow-lg hover:bg-blue-700">
+<span class="truncate">Confirm Schedule</span>
+</button>
+</div>
+<div class="grid grid-cols-4 border-t border-gray-200 bg-[var(--clean-white)] px-2 pb-2 pt-1">
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500" href="#">
+<svg class="lucide lucide-home" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+<p class="text-xs font-medium">Home</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 rounded-lg bg-blue-100 p-2 text-[var(--trust-blue)]" href="#">
+<svg class="lucide lucide-landmark" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg>
+<p class="text-xs font-bold">Loans</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500" href="#">
+<svg class="lucide lucide-briefcase" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" ry="2" width="20" x="2" y="7"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+<p class="text-xs font-medium">Earn</p>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 p-2 text-gray-500" href="#">
+<svg class="lucide lucide-circle-help" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+<p class="text-xs font-medium">Help</p>
+</a>
+</div>
+</footer>
+</div>
+
+</body></html>

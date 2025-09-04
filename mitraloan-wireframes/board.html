@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MitraLoan AI Wireframe Board</title>
+    <link rel="stylesheet" href="assets/wireframe-styles.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #1E1E1E;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .board-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .zoom-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 6px;
+            backdrop-filter: blur(10px);
+        }
+        .zoom-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: #333;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .zoom-btn:hover {
+            background: #f0f0f0;
+        }
+        .zoom-level {
+            font-size: 11px;
+            text-align: center;
+            color: #666;
+            padding: 2px 4px;
+            background: transparent;
+            margin: 2px 0;
+        }
+        .board-viewport {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            cursor: grab;
+            position: relative;
+        }
+        .board-viewport.dragging {
+            cursor: grabbing;
+        }
+        .board-content {
+            transform-origin: top left;
+            transition: transform 0.2s ease;
+            width: 100%;
+            height: 100%;
+            min-width: 3600px;
+            min-height: 5200px;
+            position: absolute;
+        }
+        .board-canvas {
+            position: relative;
+            padding: 80px;
+            width: 100%;
+            min-height: 100%;
+        }
+        .artboard {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            background: transparent;
+            user-select: none;
+        }
+        .artboard-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 12px;
+            text-align: left;
+            background: transparent;
+            padding: 0;
+        }
+        .artboard-frame {
+            border: none;
+            border-radius: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            background: #fff;
+            width: 375px;
+            min-height: 200px;
+            display: block;
+        }
+        .artboard.selected .artboard-frame {
+            outline: 2px solid #3ea6ff;
+            box-shadow: 0 6px 16px rgba(0,122,204,0.35);
+        }
+        .minimap {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 6px;
+            opacity: 0.9;
+            backdrop-filter: blur(10px);
+        }
+        .minimap-content {
+            width: 120px;
+            height: 80px;
+            background: #2a2a2a;
+            border-radius: 3px;
+            position: relative;
+            border: 1px solid #444;
+        }
+        .minimap-viewport {
+            position: absolute;
+            border: 1px solid #007acc;
+            background: rgba(0, 122, 204, 0.2);
+            border-radius: 1px;
+            cursor: pointer;
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #2a2a2a;
+            z-index: 998;
+            padding: 12px 20px;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        .header h1 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+    /* Artboard positioning with generous spacing */
+    .artboard[data-screen="1"] { left: 100px; top: 120px; }
+    .artboard[data-screen="2"] { left: 800px; top: 120px; }
+    .artboard[data-screen="3"] { left: 1500px; top: 120px; }
+    .artboard[data-screen="4"] { left: 2200px; top: 120px; }
+    .artboard[data-screen="5"] { left: 2900px; top: 120px; }
+
+    .artboard[data-screen="6"] { left: 100px; top: 1550px; }
+    .artboard[data-screen="7"] { left: 800px; top: 1550px; }
+    .artboard[data-screen="8"] { left: 1500px; top: 1550px; }
+    .artboard[data-screen="9"] { left: 2200px; top: 1550px; }
+    .artboard[data-screen="10"] { left: 2900px; top: 1550px; }
+
+    .artboard[data-screen="11"] { left: 100px; top: 3000px; }
+    .artboard[data-screen="12"] { left: 800px; top: 3000px; }
+    .artboard[data-screen="13"] { left: 1500px; top: 3000px; }
+    .artboard[data-screen="14"] { left: 2200px; top: 3000px; }
+
+    .artboard[data-screen="15"] { left: 100px; top: 4450px; }
+    .artboard[data-screen="16"] { left: 800px; top: 4450px; }
+    .artboard[data-screen="17"] { left: 1500px; top: 4450px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>MitraLoan AI Wireframes</h1>
+    </div>
+    
+    <div class="zoom-controls">
+        <button class="zoom-btn" onclick="zoomIn()">+</button>
+        <div class="zoom-level" id="zoomLevel">100%</div>
+        <button class="zoom-btn" onclick="zoomOut()">−</button>
+        <button class="zoom-btn" onclick="resetZoom()">⌂</button>
+    </div>
+    
+    <div class="minimap">
+        <div class="minimap-content" id="minimap">
+            <div class="minimap-viewport" id="minimapViewport"></div>
+        </div>
+    </div>
+    
+    <div class="board-container">
+        <div class="board-viewport" id="viewport">
+            <div class="board-content" id="boardContent">
+                <div class="board-canvas">
+                    <!-- Row 1 -->
+                    <div class="artboard" data-screen="1">
+                        <div class="artboard-title">1. Universal Onboarding</div>
+                        <iframe class="artboard-frame" src="screens/01-universal-onboarding.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="2">
+                        <div class="artboard-title">2. Loan Amount Selector</div>
+                        <iframe class="artboard-frame" src="screens/02-loan-amount-selector.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="3">
+                        <div class="artboard-title">3. Purpose Selection</div>
+                        <iframe class="artboard-frame" src="screens/03-purpose-selection.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="4">
+                        <div class="artboard-title">4. Income Verification</div>
+                        <iframe class="artboard-frame" src="screens/04-income-verification.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="5">
+                        <div class="artboard-title">5. WhatsApp Chat</div>
+                        <iframe class="artboard-frame" src="screens/05-whatsapp-chat.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    
+                    <!-- Row 2 -->
+                    <div class="artboard" data-screen="6">
+                        <div class="artboard-title">6. Social Proof</div>
+                        <iframe class="artboard-frame" src="screens/06-social-proof.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="7">
+                        <div class="artboard-title">7. Alternative Data</div>
+                        <iframe class="artboard-frame" src="screens/07-alternative-data.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="8">
+                        <div class="artboard-title">8. Dynamic Approval</div>
+                        <iframe class="artboard-frame" src="screens/08-dynamic-approval.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="9">
+                        <div class="artboard-title">9. Flexible Repayment</div>
+                        <iframe class="artboard-frame" src="screens/09-flexible-repayment.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="10">
+                        <div class="artboard-title">10. Disbursement</div>
+                        <iframe class="artboard-frame" src="screens/10-disbursement.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    
+                    <!-- Row 3 -->
+                    <div class="artboard" data-screen="11">
+                        <div class="artboard-title">11. Business Dashboard</div>
+                        <iframe class="artboard-frame" src="screens/11-business-dashboard.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="12">
+                        <div class="artboard-title">12. Emergency Support</div>
+                        <iframe class="artboard-frame" src="screens/12-emergency-support.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="13">
+                        <div class="artboard-title">13. Community Features</div>
+                        <iframe class="artboard-frame" src="screens/13-community-features.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="14">
+                        <div class="artboard-title">14. Financial Tools</div>
+                        <iframe class="artboard-frame" src="screens/14-financial-tools.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    
+                    <!-- Row 4 -->
+                    <div class="artboard" data-screen="15">
+                        <div class="artboard-title">15. Education Hub</div>
+                        <iframe class="artboard-frame" src="screens/15-education-hub.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="16">
+                        <div class="artboard-title">16. Referral System</div>
+                        <iframe class="artboard-frame" src="screens/16-referral-system.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                    <div class="artboard" data-screen="17">
+                        <div class="artboard-title">17. Profile Variations</div>
+                        <iframe class="artboard-frame" src="screens/17-profile-variations.html" onload="resizeIframe(this)"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false; // board panning
+    let lastX = 0;
+    let lastY = 0;
+
+    // Artboard selection/drag state
+    let selectedArtboard = null;
+    let isArtboardDragging = false;
+    let artboardStart = { x: 0, y: 0 };
+    let mouseStart = { x: 0, y: 0 };
+
+        const viewport = document.getElementById('viewport');
+        const boardContent = document.getElementById('boardContent');
+        const zoomLevelDisplay = document.getElementById('zoomLevel');
+        const minimapViewport = document.getElementById('minimapViewport');
+
+    // Function to resize iframe based on content
+        function resizeIframe(iframe) {
+            try {
+                setTimeout(() => {
+                    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                    const body = iframeDoc.body;
+                    const html = iframeDoc.documentElement;
+                    
+                    const height = Math.max(
+                        body.scrollHeight,
+                        body.offsetHeight,
+                        html.clientHeight,
+                        html.scrollHeight,
+                        html.offsetHeight
+                    );
+                    
+                    // Set minimum height and maximum height
+                    const finalHeight = Math.max(400, Math.min(height + 20, 1200));
+                    iframe.style.height = finalHeight + 'px';
+                }, 100);
+            } catch (e) {
+                // Fallback if cross-origin restrictions
+                iframe.style.height = '600px';
+            }
+        }
+
+        function updateTransform() {
+            boardContent.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+            zoomLevelDisplay.textContent = Math.round(scale * 100) + '%';
+            updateMinimap();
+        }
+
+        function getContentBounds() {
+            // Determine dynamic content extents based on artboard positions/sizes
+            const boards = Array.from(document.querySelectorAll('.artboard'));
+            if (boards.length === 0) return { width: 2000, height: 2000 };
+            let minLeft = Infinity, minTop = Infinity, maxRight = -Infinity, maxBottom = -Infinity;
+            boards.forEach(ab => {
+                const left = parseFloat(ab.style.left) || ab.offsetLeft;
+                const top = parseFloat(ab.style.top) || ab.offsetTop;
+                const right = left + ab.offsetWidth;
+                const bottom = top + ab.offsetHeight;
+                if (left < minLeft) minLeft = left;
+                if (top < minTop) minTop = top;
+                if (right > maxRight) maxRight = right;
+                if (bottom > maxBottom) maxBottom = bottom;
+            });
+            const padding = 200;
+            return { width: (maxRight - minLeft) + padding * 2, height: (maxBottom - minTop) + padding * 2 };
+        }
+
+        function updateMinimap() {
+            const viewportRect = viewport.getBoundingClientRect();
+            const { width: rawContentW, height: rawContentH } = getContentBounds();
+
+            const minimapWidth = 120;
+            const minimapHeight = 80;
+            const contentWidth = rawContentW * scale;
+            const contentHeight = rawContentH * scale;
+
+            const viewportWidthRatio = viewportRect.width / contentWidth;
+            const viewportHeightRatio = viewportRect.height / contentHeight;
+
+            const minimapViewportWidth = Math.min(minimapWidth * viewportWidthRatio, minimapWidth);
+            const minimapViewportHeight = Math.min(minimapHeight * viewportHeightRatio, minimapHeight);
+
+            const xRatio = Math.max(0, Math.min(1, -panX / (contentWidth - viewportRect.width)));
+            const yRatio = Math.max(0, Math.min(1, -panY / (contentHeight - viewportRect.height)));
+
+            minimapViewport.style.width = minimapViewportWidth + 'px';
+            minimapViewport.style.height = minimapViewportHeight + 'px';
+            minimapViewport.style.left = (xRatio * (minimapWidth - minimapViewportWidth)) + 'px';
+            minimapViewport.style.top = (yRatio * (minimapHeight - minimapViewportHeight)) + 'px';
+        }
+
+        function zoomIn() {
+            scale = Math.min(scale * 1.25, 4);
+            updateTransform();
+        }
+
+        function zoomOut() {
+            scale = Math.max(scale / 1.25, 0.1);
+            updateTransform();
+        }
+
+        function resetZoom() {
+            scale = 0.5;
+            panX = 0;
+            panY = 0;
+            updateTransform();
+        }
+
+        function setIframePointerEvents(enabled) {
+            document.querySelectorAll('.artboard-frame').forEach(f => {
+                f.style.pointerEvents = enabled ? 'auto' : 'none';
+            });
+        }
+
+        // Mouse events for panning - robust with iframe guard
+        viewport.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return; // left only
+            // Don't start board pan if starting on an artboard title/handle (will handle separately)
+            const ab = e.target.closest('.artboard');
+            if (ab && e.target !== viewport) return;
+            isDragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+            viewport.classList.add('dragging');
+            setIframePointerEvents(false);
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const deltaX = e.clientX - lastX;
+                const deltaY = e.clientY - lastY;
+                panX += deltaX;
+                panY += deltaY;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                updateTransform();
+                e.preventDefault();
+            } else if (isArtboardDragging && selectedArtboard) {
+                const dx = e.clientX - mouseStart.x;
+                const dy = e.clientY - mouseStart.y;
+                const snap = 10;
+                const newLeft = Math.round((artboardStart.x + dx) / snap) * snap;
+                const newTop = Math.round((artboardStart.y + dy) / snap) * snap;
+                selectedArtboard.style.left = newLeft + 'px';
+                selectedArtboard.style.top = newTop + 'px';
+                updateMinimap();
+                e.preventDefault();
+            }
+        });
+
+        function cancelAllDragging() {
+            if (isDragging) {
+                isDragging = false;
+                viewport.classList.remove('dragging');
+                setIframePointerEvents(true);
+            }
+            if (isArtboardDragging) {
+                isArtboardDragging = false;
+                setIframePointerEvents(true);
+            }
+        }
+
+        document.addEventListener('mouseup', cancelAllDragging);
+        window.addEventListener('blur', cancelAllDragging);
+
+        // Prevent context menu on right click
+        viewport.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+
+        // Wheel zoom
+        viewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const zoomFactor = e.deltaY > 0 ? 0.9 : 1.1;
+            const newScale = Math.max(0.1, Math.min(4, scale * zoomFactor));
+            
+            const rect = viewport.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+            
+            const scaleChange = newScale / scale;
+            panX = mouseX - (mouseX - panX) * scaleChange;
+            panY = mouseY - (mouseY - panY) * scaleChange;
+            
+            scale = newScale;
+            updateTransform();
+        });
+
+        // Touch events for mobile
+        let lastTouchDistance = 0;
+        let lastTouchX = 0;
+        let lastTouchY = 0;
+
+        viewport.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                isDragging = true;
+                lastTouchX = e.touches[0].clientX;
+                lastTouchY = e.touches[0].clientY;
+            } else if (e.touches.length === 2) {
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                lastTouchDistance = Math.sqrt(dx * dx + dy * dy);
+            }
+            e.preventDefault();
+        });
+
+        viewport.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 1 && isDragging) {
+                const deltaX = e.touches[0].clientX - lastTouchX;
+                const deltaY = e.touches[0].clientY - lastTouchY;
+                panX += deltaX;
+                panY += deltaY;
+                lastTouchX = e.touches[0].clientX;
+                lastTouchY = e.touches[0].clientY;
+                updateTransform();
+            } else if (e.touches.length === 2) {
+                const dx = e.touches[0].clientX - e.touches[1].clientX;
+                const dy = e.touches[0].clientY - e.touches[1].clientY;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (lastTouchDistance > 0) {
+                    const scaleChange = distance / lastTouchDistance;
+                    scale = Math.max(0.1, Math.min(4, scale * scaleChange));
+                    updateTransform();
+                }
+                lastTouchDistance = distance;
+            }
+            e.preventDefault();
+        });
+
+        viewport.addEventListener('touchend', () => {
+            isDragging = false;
+            lastTouchDistance = 0;
+        });
+
+        // Minimap click to pan
+        document.getElementById('minimap').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const xRatio = x / 120;
+            const yRatio = y / 80;
+            
+            const contentWidth = 2600 * scale;
+            const contentHeight = 3500 * scale;
+            const viewportRect = viewport.getBoundingClientRect();
+            
+            panX = -(xRatio * (contentWidth - viewportRect.width));
+            panY = -(yRatio * (contentHeight - viewportRect.height));
+            
+            updateTransform();
+        });
+
+        // Initialize
+        resetZoom();
+        
+        // Resize all iframes after they load
+        window.addEventListener('load', () => {
+            const iframes = document.querySelectorAll('.artboard-frame');
+            iframes.forEach(iframe => {
+                setTimeout(() => resizeIframe(iframe), 500);
+            });
+        });
+
+        // ---------- Artboard selection and drag ----------
+        function selectArtboard(ab) {
+            document.querySelectorAll('.artboard.selected').forEach(n => n.classList.remove('selected'));
+            selectedArtboard = ab;
+            if (selectedArtboard) selectedArtboard.classList.add('selected');
+        }
+
+        // Click to select (use capture on titles and containers; iframes cannot capture)
+        document.querySelectorAll('.artboard').forEach(ab => {
+            // Select on click of the artboard container (title area works best)
+            ab.addEventListener('mousedown', (e) => {
+                // If starting drag on title or container (not inside iframe)
+                if (e.button !== 0) return;
+                const isInsideIframe = e.target.tagName.toLowerCase() === 'iframe';
+                if (isInsideIframe) return; // let iframe clicks pass through
+                selectArtboard(ab);
+                // Start artboard drag when clicking title or empty area
+                isArtboardDragging = true;
+                artboardStart = { x: parseFloat(ab.style.left) || ab.offsetLeft, y: parseFloat(ab.style.top) || ab.offsetTop };
+                mouseStart = { x: e.clientX, y: e.clientY };
+                setIframePointerEvents(false);
+                e.stopPropagation();
+                e.preventDefault();
+            });
+        });
+
+        // Keyboard nudging for selected artboard
+        window.addEventListener('keydown', (e) => {
+            if (!selectedArtboard) return;
+            const step = e.shiftKey ? 10 : 1;
+            let moved = false;
+            let left = parseFloat(selectedArtboard.style.left) || selectedArtboard.offsetLeft;
+            let top = parseFloat(selectedArtboard.style.top) || selectedArtboard.offsetTop;
+            if (e.key === 'ArrowLeft') { left -= step; moved = true; }
+            if (e.key === 'ArrowRight') { left += step; moved = true; }
+            if (e.key === 'ArrowUp') { top -= step; moved = true; }
+            if (e.key === 'ArrowDown') { top += step; moved = true; }
+            if (moved) {
+                selectedArtboard.style.left = left + 'px';
+                selectedArtboard.style.top = top + 'px';
+                updateMinimap();
+                e.preventDefault();
+            }
+            // Deselect with Escape
+            if (e.key === 'Escape') {
+                selectArtboard(null);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MitraLoan AI - Loan Purpose</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+    :root {
+      --trust-blue: #2563EB; /* blue-600 */
+      --prosperity-green: #16A34A; /* green-600 */
+      --alert-orange: #F59E0B; /* amber-500 */
+      --clean-white: #FFFFFF;
+      --surface: #FFFFFF; /* light cards */
+      --surface-muted: #F3F4F6; /* gray-100 */
+      --text-primary: #111827; /* gray-900 */
+      --text-secondary: #6B7280; /* gray-500 */
+    }
+    body {
+      background-color: var(--deep-gray);
+      color: var(--text-primary);
+      font-family: 'Noto Sans', sans-serif;
+    }
+    .touch-target {
+      min-height: 48px;
+      min-width: 48px;
+    }
+    .spacing-target {
+       margin-bottom: 12px;}
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[var(--surface-muted)] text-[var(--text-primary)]">
+<div class="flex flex-col min-h-screen">
+<header class="sticky top-0 z-10 bg-[var(--clean-white)]/80 backdrop-blur-sm p-4 border-b border-gray-200">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2">
+<span class="h-3 w-3 rounded-full bg-[var(--prosperity-green)]"></span>
+<span class="h-3 w-3 rounded-full bg-[var(--light-gray)]"></span>
+<span class="h-3 w-3 rounded-full bg-[var(--light-gray)]"></span>
+<span class="h-3 w-3 rounded-full bg-[var(--light-gray)]"></span>
+</div>
+</div>
+<button class="flex items-center gap-1 rounded-full border border-gray-300 px-3 py-1.5 text-sm font-medium text-[var(--trust-blue)]">
+  <span>EN</span>
+  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"></path>
+  </svg>
+</button>
+</div>
+</header>
+<main class="flex-1 p-4">
+<div class="flex items-start gap-3 mb-6">
+<img alt="MitraLoan AI assistant avatar" class="h-10 w-10 rounded-full mt-1" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBYjTgPqVOJY7nbrvD67SQL7AR7Ao8lk84_iJujgXGDpXoHQoGtHqsUhakvTMulSOQQXkkf8Nj7q33ihGvmkWTb56DIYL4IwN7JCNpgDIwT9LaSe2mJwHJSoQi_NE7cE3ONWYdevLs6mG6YVlWScMnCM6OyxMfELwTmx6M805koDX0cQpAGFrslQNhVyxPVrsj59zUBHE4n_n2udoSz2QFMoLy29_dJzcR5FtNVV8YkWk1wbmlHI9W0yieOBKlLLbcZSOwQWhFsVpN"/>
+<div>
+<h1 class="text-2xl font-bold leading-tight text-[var(--text-primary)]">What is the purpose of this loan?</h1>
+<p class="text-lg text-[var(--text-secondary)]">Please tell me why you need this loan.</p>
+</div>
+</div>
+<div class="space-y-3">
+<button class="flex items-center w-full text-left p-4 bg-[var(--surface)] rounded-2xl touch-target spacing-target focus:outline-none focus:ring-2 focus:ring-[var(--trust-blue)] border border-gray-200">
+<div class="flex h-16 w-16 items-center justify-center rounded-xl bg-[var(--alert-orange)]/20 mr-4">
+<img alt="Medical Emergency Icon" class="h-10 w-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfg41Vz_kbnuZMJYHbrSLN7-G-fCyTw0VAqq5qTecBG3DY9QDsftP2aosvsjlVZWpbQogZdPxsuarDoS37Uve4yJUN2O8oCoXt91Yilv65B7iR_EMtUrnb50mO1BhOwIqfxrEeTOiBDaBkG0Z_JpIt2jVmcX9-w2n3phPuZ7_nixdQ0-o6DkWJEaPshg_QXcdSAcAMc1CgDA_3g8C4xgNrj6AiDCdcOs4CNnken9LNGEUy5vlaCv6qKlavonKVneyvS5gK4x_2gkhR"/>
+</div>
+<span class="text-xl font-bold flex-1 text-[var(--text-primary)]">Medical emergency</span>
+</button>
+
+<button class="flex items-center w-full text-left p-4 bg-[var(--surface)] rounded-2xl touch-target spacing-target focus:outline-none focus:ring-2 focus:ring-[var(--trust-blue)] border border-gray-200">
+<div class="flex h-16 w-16 items-center justify-center rounded-xl bg-[#2E7D32]/30 mr-4">
+<img alt="Education Fees Icon" class="h-10 w-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAketaB8PQv0ba7FpOmp52MQ2QsC19dlufHH6vDu9dXE3b-otioxpW30eb4rc0zmzAkYPJNqHIWYOtGXzFqeqUWLaMRvg7Ao68z1WDYugWMGdwRuF-Cm2MiQ9dectXVOvAb24QlD3AEMJsKxrfYAeisSnoe1cHBCUwyp5UXrZOZzeYM470QyduiV0CEmjCw_vdh7iLO6k8h5DdHdtmWv79Mcaa11NT8Hap-JEi0tjPNAUukPpU8vAtYVRwpwlT6XF6xsnPGb8UqN0cz"/>
+</div>
+<span class="text-xl font-bold flex-1 text-[var(--text-primary)]">Education fees</span>
+</button>
+
+<button class="flex items-center w-full text-left p-4 bg-[var(--surface)] rounded-2xl touch-target spacing-target focus:outline-none focus:ring-2 focus:ring-[var(--trust-blue)] border border-gray-200">
+<div class="flex h-16 w-16 items-center justify-center rounded-xl bg-[#5D4037]/40 mr-4">
+<img alt="Shop Inventory Icon" class="h-10 w-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClcB5aF_Ug_m9gxynHhHmkfhz25jvIxs_2YTci5-xidIDsRBccJvFH97bpdUvD_0qGbdBmQ-hTgbvGP2qT-ycq-B9i87NLyKj1tCBNaTqX5_bVGC5clknJic6Ao_oH5FSOCfPvLxJWFX_pP7wDpZHvRXCJ0C87whgZH0Nwae7PaXDtlWv1ActGA0qaJgrZXGyGJrUiZ3dCiNC9y2j0eAnGB5S6oMmLeNJLQxbPxGRpdPz1W-DLoXDS0dqbigJH9vxZWzkTyfPJihvb"/>
+</div>
+<span class="text-xl font-bold flex-1 text-[var(--text-primary)]">Shop inventory</span>
+</button>
+
+<button class="w-full text-center p-4 bg-[var(--surface)] rounded-2xl touch-target spacing-target text-[var(--text-secondary)] font-semibold text-lg border border-gray-200">
+            Show more options
+          </button>
+</div>
+</main>
+<footer class="sticky bottom-0 bg-[var(--clean-white)]/80 backdrop-blur-sm p-4 border-t border-gray-200">
+<div class="flex justify-center items-center">
+<button class="bg-[var(--trust-blue)] h-20 w-20 rounded-full flex items-center justify-center touch-target shadow-lg">
+  <svg class="h-12 w-12 text-white" fill="currentColor" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+    <path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,152.43V240a12,12,0,0,1-24,0v-23.57A80.11,80.11,0,0,1,48,144a12,12,0,0,1,24,0,56,56,0,0,0,112,0,12,12,0,0,1,24,0A80.11,80.11,0,0,1,144,216.43Z"></path>
+  </svg>
+</button>
+</div>
+</footer>
+</div>
+
+</body></html>
